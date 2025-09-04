@@ -28,6 +28,8 @@ contract ChainValues {
     string public constant plume = "plume";
     string public constant pharos = "pharos";
     string public constant pharostestnet = "pharostestnet";
+    string public constant arbitrum = "arbitrum";
+    string public constant arbitrumsepolia = "arbitrumsepolia";
     // Bridging constants.
     uint64 public constant ccipArbitrumChainSelector = 4949039107694359620;
     uint64 public constant ccipMainnetChainSelector = 5009297550715157269;
@@ -104,6 +106,8 @@ contract ChainValues {
         _addPlumeValues();
         //_addPharosValues();
         _addPharosTestnetValues();
+        //_addArbitrumValues();
+        _addArbitrumSepoliaValues();
     }
 
     function _addMainnetValues() private {
@@ -1346,5 +1350,29 @@ contract ChainValues {
 
         //Balancer (not deployed on Pharos testnet, but needed for merkle manager)
         values[pharostestnet]["vault"] = 0xBA12222222228d8Ba445958a75a0704d566BF2C8.toBytes32();
+    }
+
+    function _addArbitrumValues() private {
+        values[arbitrum]["deployerAddress"] = 0x5F2F11ad8656439d5C14d9B351f8b09cDaC2A02d.toBytes32();
+        values[arbitrum]["dev0Address"] = 0x0463E60C7cE10e57911AB7bD1667eaa21de3e79b.toBytes32();
+        values[arbitrum]["dev1Address"] = 0xf8553c8552f906C19286F21711721E206EE4909E.toBytes32();
+
+        // Tokens
+        values[arbitrum]["USDC"] = 0xaf88d065e77c8cC2239327C5EDb3A432268e5831.toBytes32();
+
+        //Balancer
+        values[arbitrum]["vault"] = 0xBA12222222228d8Ba445958a75a0704d566BF2C8.toBytes32();
+    }
+
+    function _addArbitrumSepoliaValues() private {
+        values[arbitrumsepolia]["deployerAddress"] = 0x5F2F11ad8656439d5C14d9B351f8b09cDaC2A02d.toBytes32();
+        values[arbitrumsepolia]["dev0Address"] = 0x0463E60C7cE10e57911AB7bD1667eaa21de3e79b.toBytes32();
+        values[arbitrumsepolia]["dev1Address"] = 0xf8553c8552f906C19286F21711721E206EE4909E.toBytes32();
+
+        // Tokens
+        values[arbitrumsepolia]["USDC"] = 0xF5fD1F2B2D3aBaA548AC6009F92E57ed57c60a2C.toBytes32();
+
+        //Balancer (not deployed on arbitrum sepolia, but needed for merkle manager)
+        values[arbitrumsepolia]["vault"] = 0xBA12222222228d8Ba445958a75a0704d566BF2C8.toBytes32();
     }
 }

@@ -27,6 +27,7 @@ polygon = "${MATIC_RPC_URL}"
 bsc = "${BNB_RPC_URL}"
 avalanche = "${AVALANCHE_RPC_URL}"
 arbitrum = "${ARBITRUM_RPC_URL}"
+arbitrumsepolia = "${ARBITRUM_SEPOLIA_RPC_URL}"
 optimism = "${OPTIMISM_RPC_URL}"
 base = "${BASE_RPC_URL}"
 zircuit = "${ZIRCUIT_RPC_URL}"
@@ -43,7 +44,8 @@ pharostestnet = "${PHAROS_TESTNET_RPC_URL}"
 # polygon = { key = "${POLYGONSCAN_KEY}" }
 # bsc = { key = "${BSCSCAN_KEY}" }
 # avalanche = { key = "${SNOWTRACE_KEY}" }
-# arbitrum = { key = "${ARBISCAN_KEY}" }
+arbitrum = { key = "${ARBISCAN_KEY}" }
+arbitrumsepolia = { key = "${ARBISCAN_SEPOLIA_KEY}" }
 # optimism = { key = "${OPTIMISMSCAN_KEY}" }
 # base = { key = "${BASESCAN_KEY}" }
 minato = { key = "${SONEIUM_KEY}", chain = 1946, url = "https://soneium-minato.blockscout.com/api" }
