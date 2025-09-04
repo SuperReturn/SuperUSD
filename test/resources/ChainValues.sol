@@ -26,6 +26,8 @@ contract ChainValues {
     string public constant soneium = "soneium";
     string public constant sepolia = "sepolia";
     string public constant plume = "plume";
+    string public constant pharos = "pharos";
+    string public constant pharostestnet = "pharostestnet";
     // Bridging constants.
     uint64 public constant ccipArbitrumChainSelector = 4949039107694359620;
     uint64 public constant ccipMainnetChainSelector = 5009297550715157269;
@@ -100,6 +102,8 @@ contract ChainValues {
         _addMinatoValues();
         _addSepoliaValues();
         _addPlumeValues();
+        //_addPharosValues();
+        _addPharosTestnetValues();
     }
 
     function _addMainnetValues() private {
@@ -1325,5 +1329,22 @@ contract ChainValues {
 
         //Balancer (not deployed on Corn, but needed for merkle manager)
         values[corn]["vault"] = 0xBA12222222228d8Ba445958a75a0704d566BF2C8.toBytes32();
+    }
+
+    function _addPharosTestnetValues() private {
+        values[pharostestnet]["deployerAddress"] = 0x5F2F11ad8656439d5C14d9B351f8b09cDaC2A02d.toBytes32();
+        values[pharostestnet]["dev0Address"] = 0x0463E60C7cE10e57911AB7bD1667eaa21de3e79b.toBytes32();
+        values[pharostestnet]["dev1Address"] = 0xf8553c8552f906C19286F21711721E206EE4909E.toBytes32();
+
+        // Tokens
+        values[pharostestnet]["WBTCN"] = 0xda5dDd7270381A7C2717aD10D1c0ecB19e3CDFb2.toBytes32();
+        values[pharostestnet]["USDC"] = 0x72df0bcd7276f2dFbAc900D1CE63c272C4BCcCED.toBytes32();
+        values[pharostestnet]["USDT"] = 0xD4071393f8716661958F766DF660033b3d35fD29.toBytes32();
+        values[pharostestnet]["WBTC"] = 0x8275c526d1bCEc59a31d673929d3cE8d108fF5c7.toBytes32();
+        values[pharostestnet]["WETH"] = 0x4E28826d32F1C398DED160DC16Ac6873357d048f.toBytes32();
+        values[pharostestnet]["WPHRS"] = 0x3019B247381c850ab53Dc0EE53bCe7A07Ea9155f.toBytes32();
+
+        //Balancer (not deployed on Pharos testnet, but needed for merkle manager)
+        values[pharostestnet]["vault"] = 0xBA12222222228d8Ba445958a75a0704d566BF2C8.toBytes32();
     }
 }

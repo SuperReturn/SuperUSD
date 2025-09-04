@@ -35,6 +35,8 @@ linea = "${LINEA_RPC_URL}"
 minato = "${MINATO_RPC_URL}"
 sepolia = "${SEPOLIA_RPC_URL}"
 plume = "${PLUME_RPC_URL}"
+pharos = "${PHAROS_RPC_URL}"
+pharostestnet = "${PHAROS_TESTNET_RPC_URL}"
 
 [etherscan]
 # mainnet = { key = "${ETHERSCAN_KEY}", url = "https://api.etherscan.io/api" }
@@ -46,6 +48,8 @@ plume = "${PLUME_RPC_URL}"
 # base = { key = "${BASESCAN_KEY}" }
 minato = { key = "${SONEIUM_KEY}", chain = 1946, url = "https://soneium-minato.blockscout.com/api" }
 sepolia = { key = "${SEPOLIA_KEY}", chain = 11155111, url = "https://api.etherscan.io/v2/api?chainid=11155111" }
+# pharos = { key = "${PHAROSSCAN_KEY}", chain = ?, url = "?" }
+pharostestnet = { key = "${PHAROSSCAN_TESTNET_KEY}", chain = 688688, url = "https://api.socialscan.io/pharostestnet/v1/explorer/command_api/contract" }
 
 [fmt]
 FOUNDRY_FMT_LINE_LENGTH = 120
