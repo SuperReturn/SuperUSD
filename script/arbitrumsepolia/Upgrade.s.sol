@@ -43,7 +43,7 @@ contract UpgradeScript is Script, ArbitrumSepoliaAddresses, ContractNames, Merkl
         //     0x4f1ef286, // bytes4(abi.encodeWithSignature("upgradeToAndCall(address,bytes)")),
         //     true
         // );
-
+        /*
         address newImplementation = deployer.deployContract(
             string.concat(UsdaiVaultName, "-SCVersion-Implementation"),
             type(BoringVaultSCVersion).creationCode,
@@ -52,6 +52,9 @@ contract UpgradeScript is Script, ArbitrumSepoliaAddresses, ContractNames, Merkl
         );
 
         vault.upgradeToAndCall(newImplementation, "");
+        */
+        address oldImplementation = 0xd00fb475cD68cD99e711fD395BC185758E84ba40;
+        vault.upgradeToAndCall(oldImplementation, "");
 
         vm.stopBroadcast();
     }

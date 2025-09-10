@@ -34,13 +34,14 @@ contract DeployDeployerScript is Script, ContractNames, ArbitrumSepoliaAddresses
         bytes32 DEPLOYER_SALT = keccak256(abi.encode(UsdaiDeployerName));
  
         vm.startBroadcast(privateKey);
-
+        
         creationCode = type(Deployer).creationCode;
         constructorArgs = abi.encode(dev0Address, Authority(address(0)));
         bytes memory initCode = abi.encodePacked(creationCode, constructorArgs);
         
         address predictedAddress = computeCreate2Address(DEPLOYER_SALT, keccak256(initCode));
         console.log("Deployer will be deployed at:", predictedAddress);
+        if(predictedAddress != address(0x1f082348a1f3C9eDfc31374913E0817055BA5F88)) revert ("incorrect predicted address - Deployer");
         
         address deployerAddress = deployWithCreate2(initCode, DEPLOYER_SALT);
         
@@ -54,6 +55,7 @@ contract DeployDeployerScript is Script, ContractNames, ArbitrumSepoliaAddresses
         constructorArgs = abi.encode(dev0Address, Authority(address(0)));
         rolesAuthority =
             RolesAuthority(deployer.deployContract(UsdaiVaultRolesAuthorityName, creationCode, constructorArgs, 0));
+        if(address(rolesAuthority) != address(0x4FA024546d245f617dAAe796470721bC5D95E856)) revert ("incorrect deployed address - RolesAuthority");
 
         deployer.setAuthority(rolesAuthority);
 

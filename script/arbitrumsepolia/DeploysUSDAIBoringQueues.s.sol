@@ -52,6 +52,7 @@ contract DeploysUSDAIBoringQueuesScript is Script, ContractNames, MerkleTreeHelp
     function run() external {
         bytes memory creationCode;
         bytes memory constructorArgs;
+        uint256 verifyAddresses = 2; // 1 to verify SuperUSD addresses, 2 to verify sSuperUSD addresses, 0 for neither
 
         vm.startBroadcast(privateKey);
 
@@ -60,6 +61,11 @@ contract DeploysUSDAIBoringQueuesScript is Script, ContractNames, MerkleTreeHelp
         RolesAuthority rolesAuthority = RolesAuthority(
             deployer.deployContract(sUsdaiBoringOnChainQueuesRolesAuthorityName, creationCode, constructorArgs, 0)
         );
+        if(verifyAddresses == 1) {
+            if(address(rolesAuthority) != address(0xAE35B87121B2Ae2e8013DF2B6D35CEB76E110D33)) revert ("incorrect deployed address - SuperUSD Queue RolesAuthority");
+        } else if(verifyAddresses == 2) {
+            if(address(rolesAuthority) != address(0x0087C7545A9dc0761cC05BC835Ee6F7776F76924)) revert ("incorrect deployed address - sSuperUSD Queue RolesAuthority");
+        }
 
         address[] memory assets = new address[](1);
         //============================== LiquidEth ===============================
@@ -111,6 +117,7 @@ contract DeploysUSDAIBoringQueuesScript is Script, ContractNames, MerkleTreeHelp
     ) internal {
         bytes memory creationCode;
         bytes memory constructorArgs;
+        uint256 verifyAddresses = 2; // 1 to verify SuperUSD addresses, 2 to verify sSuperUSD addresses, 0 for neither
 
         address boringVault = deployer.getAddress(boringVaultName);
         address accountant = deployer.getAddress(accountantName);
@@ -125,6 +132,11 @@ contract DeploysUSDAIBoringQueuesScript is Script, ContractNames, MerkleTreeHelp
         console.log("accountant:", accountant);
         BoringOnChainQueueWithTracking queue =
             BoringOnChainQueueWithTracking(deployer.deployContract(queueName, creationCode, constructorArgs, 0));
+        if(verifyAddresses == 1) {
+            if(address(queue) != address(0xDB6C5dC3e4802243f0c40e1883eA833Aa7a93588)) revert ("incorrect deployed address - SuperUSD BoringOnChainQueueWithTracking");
+        } else if(verifyAddresses == 2) {
+            if(address(queue) != address(0x37a25d6B8118434b7513FEd84cbfde106D196107)) revert ("incorrect deployed address - sSuperUSD BoringOnChainQueueWithTracking");
+        }
 
         creationCode = type(BoringSolver).creationCode;
         constructorArgs = abi.encode(devOwner, address(rolesAuthority), address(queue));

@@ -51,6 +51,7 @@ contract DeployBoringQueuesScript is Script, ContractNames, MerkleTreeHelper {
     function run() external {
         bytes memory creationCode;
         bytes memory constructorArgs;
+        uint256 verifyAddresses = 1; // 1 to verify SuperUSD addresses, 2 to verify sSuperUSD addresses, 0 for neither
 
         vm.startBroadcast(privateKey);
 
@@ -59,10 +60,18 @@ contract DeployBoringQueuesScript is Script, ContractNames, MerkleTreeHelper {
         RolesAuthority rolesAuthority = RolesAuthority(
             deployer.deployContract(UsdaiBoringOnChainQueuesRolesAuthorityName, creationCode, constructorArgs, 0)
         );
+        if(verifyAddresses == 1) {
+            if(address(rolesAuthority) != address(0xAE35B87121B2Ae2e8013DF2B6D35CEB76E110D33)) revert ("incorrect deployed address - SuperUSD Queue RolesAuthority");
+        } else if(verifyAddresses == 2) {
+            if(address(rolesAuthority) != address(0x0087C7545A9dc0761cC05BC835Ee6F7776F76924)) revert ("incorrect deployed address - sSuperUSD Queue RolesAuthority");
+        }
+        //console.log("");
+        //console.log("RolesAuthority:", address(rolesAuthority));
 
         address[] memory assets = new address[](1);
         //============================== LiquidEth ===============================
         assets[0] = getAddress(sourceChain, "USDC");
+        console.log("USDC:", getAddress(sourceChain, "USDC"));
 
 
         BoringOnChainQueue.WithdrawAsset[] memory assetsToSetup = new BoringOnChainQueue.WithdrawAsset[](2);
@@ -91,6 +100,7 @@ contract DeployBoringQueuesScript is Script, ContractNames, MerkleTreeHelper {
         rolesAuthority.setUserRole(admin, ADMIN_ROLE, true);
         rolesAuthority.setUserRole(superAdmin, SUPER_ADMIN_ROLE, true);
         rolesAuthority.transferOwnership(globalOwner);
+        //console.log("");
 
         vm.stopBroadcast();
     }
@@ -106,6 +116,7 @@ contract DeployBoringQueuesScript is Script, ContractNames, MerkleTreeHelper {
     ) internal {
         bytes memory creationCode;
         bytes memory constructorArgs;
+        uint256 verifyAddresses = 1; // 1 to verify SuperUSD addresses, 2 to verify sSuperUSD addresses, 0 for neither
 
         address boringVault = deployer.getAddress(boringVaultName);
         address accountant = deployer.getAddress(accountantName);
@@ -120,10 +131,22 @@ contract DeployBoringQueuesScript is Script, ContractNames, MerkleTreeHelper {
         console.log("accountant:", accountant);
         BoringOnChainQueueWithTracking queue =
             BoringOnChainQueueWithTracking(deployer.deployContract(queueName, creationCode, constructorArgs, 0));
+        if(verifyAddresses == 1) {
+            if(address(queue) != address(0xDB6C5dC3e4802243f0c40e1883eA833Aa7a93588)) revert ("incorrect deployed address - SuperUSD BoringOnChainQueueWithTracking");
+        } else if(verifyAddresses == 2) {
+            if(address(queue) != address(0x37a25d6B8118434b7513FEd84cbfde106D196107)) revert ("incorrect deployed address - sSuperUSD BoringOnChainQueueWithTracking");
+        }
+        
 
         creationCode = type(BoringSolver).creationCode;
         constructorArgs = abi.encode(devOwner, address(rolesAuthority), address(queue));
         address solver = deployer.deployContract(solverName, creationCode, constructorArgs, 0);
+        //console.log("solver:", solver);
+        if(verifyAddresses == 1) {
+            if(solver != address(0x630f595A5aA09ff1b5c11FAd8Cf78a8109776ABc)) revert ("incorrect deployed address - SuperUSD Solver");
+        } else if(verifyAddresses == 2) {
+            if(solver != address(0xD755943d933526913F8dDa807f38650038856f1f)) revert ("incorrect deployed address - sSuperUSD Solver");
+        }
 
         rolesAuthority.setRoleCapability(
             SUPER_ADMIN_ROLE, address(queue), BoringOnChainQueue.updateWithdrawAsset.selector, true
