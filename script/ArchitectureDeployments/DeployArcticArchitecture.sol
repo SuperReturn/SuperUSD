@@ -155,6 +155,8 @@ contract DeployArcticArchitecture is Script, ContractNames {
     function _deploy(DeployParams memory params) internal {
         bytes memory creationCode;
         bytes memory constructorArgs;
+        uint256 verifyAddresses = 1; // 1 to verify SuperUSD addresses, 2 to verify sSuperUSD addresses, 0 for neither
+
         if (configureDeployment.deployContracts) {
             address deployedAddress;
             deployedAddress = _getAddressIfDeployed(names.rolesAuthority);
@@ -166,6 +168,11 @@ contract DeployArcticArchitecture is Script, ContractNames {
             } else {
                 rolesAuthority = RolesAuthority(deployedAddress);
             }
+            if(verifyAddresses == 1) {
+                if(address(rolesAuthority) != address(0x4FA024546d245f617dAAe796470721bC5D95E856)) revert ("incorrect deployed address - SuperUSD RolesAuthority");
+            } else if(verifyAddresses == 2) {
+                if(address(rolesAuthority) != address(0x31e311b75E753A961eB090dc29AfC1A23c57FF34)) revert ("incorrect deployed address - sSuperUSD RolesAuthority");
+            }
 
             deployedAddress = _getAddressIfDeployed(names.lens);
             if (deployedAddress == address(0)) {
@@ -174,6 +181,12 @@ contract DeployArcticArchitecture is Script, ContractNames {
             } else {
                 lens = ArcticArchitectureLens(deployedAddress);
             }
+            if(verifyAddresses == 1) {
+                if(address(lens) != address(0x4a05CbB107E9964fa61D04cBF60c049F96eBBf56)) revert ("incorrect deployed address - SuperUSD ArcticArchitectureLens");
+            } else if(verifyAddresses == 2) {
+                if(address(lens) != address(0xc43827a38AC3C495547bF466a90f4ec36f13AB66)) revert ("incorrect deployed address - sSuperUSD ArcticArchitectureLens");
+            }
+            
 
             deployedAddress = _getAddressIfDeployed(names.boringVault);
             if (deployedAddress == address(0)) {
@@ -211,6 +224,11 @@ contract DeployArcticArchitecture is Script, ContractNames {
             } else {
                 boringVault = BoringVault(payable(deployedAddress));
             }
+            if(verifyAddresses == 1) {
+                if(address(boringVault) != address(0x15f3Ee2F609FBAe0bC48E3a071D66DD917C682EB)) revert ("incorrect deployed address - SuperUSD BoringVault");
+            } else if(verifyAddresses == 2) {
+                if(address(boringVault) != address(0x139450C2dCeF827C9A2a0Bb1CB5506260940c9fd)) revert ("incorrect deployed address - sSuperUSD BoringVault");
+            }
 
             deployedAddress = _getAddressIfDeployed(names.manager);
             if (deployedAddress == address(0)) {
@@ -221,6 +239,11 @@ contract DeployArcticArchitecture is Script, ContractNames {
                 );
             } else {
                 manager = ManagerWithMerkleVerification(deployedAddress);
+            }
+            if(verifyAddresses == 1) {
+                if(address(manager) != address(0x65EA811bA829dC166B7FCF25369bBF6BC33DA14d)) revert ("incorrect deployed address - SuperUSD ManagerWithMerkleVerification");
+            } else if(verifyAddresses == 2) {
+                if(address(manager) != address(0x8E3c0Be2847999D63Ce8FeCd3368aaaC33572Ecd)) revert ("incorrect deployed address - sSuperUSD ManagerWithMerkleVerification");
             }
 
             deployedAddress = _getAddressIfDeployed(names.accountant);
@@ -244,6 +267,11 @@ contract DeployArcticArchitecture is Script, ContractNames {
             } else {
                 accountant = AccountantWithFixedRate(deployedAddress);
             }
+            if(verifyAddresses == 1) {
+                if(address(accountant) != address(0xF4a5555C5716bb61DC9C9124257e92683f98415B)) revert ("incorrect deployed address - SuperUSD AccountantWithFixedRate");
+            } else if(verifyAddresses == 2) {
+                if(address(accountant) != address(0xFec60259f315287252c495C5921A30209Dd1FA4e)) revert ("incorrect deployed address - sSuperUSD AccountantWithFixedRate");
+            }
 
             deployedAddress = _getAddressIfDeployed(names.teller);
             if (deployedAddress == address(0)) {
@@ -254,6 +282,11 @@ contract DeployArcticArchitecture is Script, ContractNames {
                 );
             } else {
                 teller = TellerWithMultiAssetSupport(payable(deployedAddress));
+            }
+            if(verifyAddresses == 1) {
+                if(address(teller) != address(0xB08efd111caf0b45a038Eb07c370D068E55cc233)) revert ("incorrect deployed address - SuperUSD TellerWithMultiAssetSupport");
+            } else if(verifyAddresses == 2) {
+                if(address(teller) != address(0xefCAEA1163cc9F328f303E3B49BCB9a54108938a)) revert ("incorrect deployed address - sSuperUSD TellerWithMultiAssetSupport");
             }
 
             deployedAddress = _getAddressIfDeployed(names.rawDataDecoderAndSanitizer);
