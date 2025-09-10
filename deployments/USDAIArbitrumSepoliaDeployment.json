@@ -1,0 +1,35 @@
+{
+  "DepositAssets": {
+    "USDC": {
+      "isPeggedToBase": true,
+      "rateProvider": "0x0000000000000000000000000000000000000000"
+    }
+  },
+  "Drones": "",
+  "WithdrawAssets": "",
+  "accountantConfiguration": {
+    "AllowedExchangeRateChangeLower": 9950,
+    "AllowedExchangeRateChangeUpper": 10050,
+    "Base": "USDC",
+    "BaseAddress": "0xF5fD1F2B2D3aBaA548AC6009F92E57ed57c60a2C",
+    "MinimumUpateDelayInSeconds": 21600,
+    "PayoutAddress": "0x8Ab8aEEf444AeE718A275a8325795FE90CF162c4",
+    "PlatformFee": 200,
+    "StartingExchangeRate": 1000000
+  },
+  "core": {
+    "AccountantWithFixedRate": "0xF4a5555C5716bb61DC9C9124257e92683f98415B",
+    "BoringVault": "0x15f3Ee2F609FBAe0bC48E3a071D66DD917C682EB",
+    "DecoderAndSanitizer": "0x6b4911CA713d7da4DdAdE1b24fC4cE634A38E964",
+    "DelayedWithdraw": "0xb348d38F68e0b3684B06433Aa668326333910c1F",
+    "Lens": "0x4a05CbB107E9964fa61D04cBF60c049F96eBBf56",
+    "ManagerWithMerkleVerification": "0x65EA811bA829dC166B7FCF25369bBF6BC33DA14d",
+    "RolesAuthority": "0x4FA024546d245f617dAAe796470721bC5D95E856",
+    "TellerWithMultiAssetSupport": "0xB08efd111caf0b45a038Eb07c370D068E55cc233"
+  },
+  "depositConfiguration": {
+    "AllowPublicDeposits": true,
+    "AllowPublicWithdraws": false,
+    "ShareLockPeriod": 0
+  }
+}

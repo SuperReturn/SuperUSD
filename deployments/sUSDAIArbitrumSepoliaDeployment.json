@@ -1,0 +1,35 @@
+{
+  "DepositAssets": {
+    "SuperUSD": {
+      "isPeggedToBase": true,
+      "rateProvider": "0x0000000000000000000000000000000000000000"
+    }
+  },
+  "Drones": "",
+  "WithdrawAssets": "",
+  "accountantConfiguration": {
+    "AllowedExchangeRateChangeLower": 9950,
+    "AllowedExchangeRateChangeUpper": 10050,
+    "Base": "SuperUSD",
+    "BaseAddress": "0x15f3Ee2F609FBAe0bC48E3a071D66DD917C682EB",
+    "MinimumUpateDelayInSeconds": 21600,
+    "PayoutAddress": "0x8Ab8aEEf444AeE718A275a8325795FE90CF162c4",
+    "PlatformFee": 200,
+    "StartingExchangeRate": 1000000
+  },
+  "core": {
+    "AccountantWithRateProviders": "0xFec60259f315287252c495C5921A30209Dd1FA4e",
+    "BoringVault": "0x139450C2dCeF827C9A2a0Bb1CB5506260940c9fd",
+    "DecoderAndSanitizer": "0xACD53921f5cFEDdEcf50C1847334b1448693cAfF",
+    "DelayedWithdraw": "0x44430B1f617167f716Ff2B5Acfa4C1EAef9B929e",
+    "Lens": "0xc43827a38AC3C495547bF466a90f4ec36f13AB66",
+    "ManagerWithMerkleVerification": "0x8E3c0Be2847999D63Ce8FeCd3368aaaC33572Ecd",
+    "RolesAuthority": "0x31e311b75E753A961eB090dc29AfC1A23c57FF34",
+    "TellerWithMultiAssetSupport": "0xefCAEA1163cc9F328f303E3B49BCB9a54108938a"
+  },
+  "depositConfiguration": {
+    "AllowPublicDeposits": true,
+    "AllowPublicWithdraws": false,
+    "ShareLockPeriod": 0
+  }
+}
